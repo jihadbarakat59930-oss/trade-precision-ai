@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,202 +10,103 @@
 
 <style>
 :root {
-  --bg: #090d18;
-  --panel: #111827;
-  --border: #29364b;
-  --text: #edf2fc;
-  --muted: #91a0b8;
-  --gold: #e8bd62;
-  --green: #32d49a;
-  --red: #ff7180;
+  --bg:#090d18;
+  --panel:#111827;
+  --border:#29364b;
+  --text:#edf2fc;
+  --muted:#91a0b8;
+  --gold:#e8bd62;
+  --green:#32d49a;
+  --red:#ff7180;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif
 }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+.app{max-width:1200px;margin:auto;padding:20px}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;
+  padding:15px 0 25px;border-bottom:1px solid var(--border)
 }
-
-.app {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  color:var(--gold);border:2px solid var(--gold);
+  padding:12px;border-radius:12px;font-size:24px;font-weight:bold
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 15px 0 25px;
-  border-bottom: 1px solid var(--border);
+h1{font-size:19px;letter-spacing:1px}
+.subtitle,.muted{color:var(--muted);font-size:12px}
+.status{
+  background:#251c24;color:var(--red);
+  padding:10px 15px;border-radius:20px;font-size:12px
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.status.online{background:#123128;color:var(--green)}
+.status.partial{background:#342c19;color:var(--gold)}
+nav{
+  display:flex;gap:8px;overflow-x:auto;margin:25px 0
 }
-
-.logo {
-  color: var(--gold);
-  border: 2px solid var(--gold);
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 24px;
-  font-weight: bold;
+button{
+  background:#172235;color:var(--text);
+  border:1px solid var(--border);padding:12px 16px;
+  border-radius:9px;cursor:pointer
 }
-
-h1 {
-  font-size: 19px;
-  letter-spacing: 1px;
+button.active{border-color:var(--gold);color:var(--gold)}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px
 }
-
-.subtitle,
-.muted {
-  color: var(--muted);
-  font-size: 12px;
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:21px;border-radius:14px
 }
-
-.status {
-  background: #251c24;
-  color: var(--red);
-  padding: 10px 15px;
-  border-radius: 20px;
-  font-size: 12px;
+.full{grid-column:1/-1}
+.gold{color:var(--gold)}
+.price{font-size:28px;font-weight:bold}
+.market{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px
 }
-
-nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin: 25px 0;
+.tag{
+  color:var(--red);font-size:11px;
+  margin-top:12px;display:inline-block
 }
-
-button {
-  background: #172235;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 12px 16px;
-  border-radius: 9px;
-  cursor: pointer;
+.tag.online{color:var(--green)}
+.tag.waiting{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.empty{
+  text-align:center;border:1px dashed #34445c;
+  padding:25px;border-radius:10px;color:var(--muted);
+  line-height:1.7
 }
-
-button.active {
-  border-color: var(--gold);
-  color: var(--gold);
+label{
+  display:block;color:var(--muted);
+  font-size:13px;margin:17px 0 8px
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+input{
+  width:100%;padding:13px;background:#090d18;
+  color:white;border:1px solid #34445c;
+  border-radius:8px;font-size:16px
 }
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 21px;
-  border-radius: 14px;
+input:focus{outline:1px solid var(--gold)}
+.result{
+  margin-top:20px;background:#090d18;
+  padding:18px;border-radius:10px
 }
-
-.full {
-  grid-column: 1 / -1;
+footer{
+  text-align:center;color:#718096;
+  font-size:11px;padding:35px 0
 }
-
-.gold {
-  color: var(--gold);
+.update-info{font-size:11px;color:var(--muted);margin-top:20px}
+.refresh{
+  border-color:var(--gold);color:var(--gold);
+  margin-top:12px
 }
-
-.price {
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.market {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.tag {
-  color: var(--red);
-  font-size: 11px;
-  margin-top: 12px;
-  display: inline-block;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.empty {
-  text-align: center;
-  border: 1px dashed #34445c;
-  padding: 25px;
-  border-radius: 10px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-label {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin: 17px 0 8px;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  background: #090d18;
-  color: white;
-  border: 1px solid #34445c;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-input:focus {
-  outline: 1px solid var(--gold);
-}
-
-.result {
-  margin-top: 20px;
-  background: #090d18;
-  padding: 18px;
-  border-radius: 10px;
-}
-
-footer {
-  text-align: center;
-  color: #718096;
-  font-size: 11px;
-  padding: 35px 0;
-}
-
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .full {
-    grid-column: auto;
-  }
-
-  .app {
-    padding: 14px;
-  }
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .app{padding:14px}
 }
 </style>
 </head>
@@ -220,7 +122,7 @@ footer {
       <div class="subtitle">INTELLIGENT TRADING SYSTEM</div>
     </div>
   </div>
-  <div class="status">● Hors ligne</div>
+  <div class="status" id="connectionStatus">● Connexion...</div>
 </header>
 
 <h2>Tableau de bord</h2>
@@ -241,17 +143,17 @@ Bienvenue sur votre plateforme intelligente d'analyse des marchés.
     <div class="card">
       <p class="muted">MARCHÉ OR</p>
       <h2 class="gold">XAUUSD</h2>
-      <div class="price">—</div>
-      <p class="muted">Cours en attente de connexion</p>
-      <span class="tag">Données non connectées</span>
+      <div class="price" id="goldPrice">—</div>
+      <p class="muted" id="goldMessage">Connexion aux cours en cours...</p>
+      <span class="tag" id="goldStatus">Données en attente</span>
     </div>
 
     <div class="card">
       <p class="muted">MARCHÉ ARGENT</p>
       <h2 class="gold">XAGUSD</h2>
-      <div class="price">—</div>
-      <p class="muted">Cours en attente de connexion</p>
-      <span class="tag">Données non connectées</span>
+      <div class="price" id="silverPrice">—</div>
+      <p class="muted" id="silverMessage">Connexion aux cours en cours...</p>
+      <span class="tag" id="silverStatus">Données en attente</span>
     </div>
 
     <div class="card full">
@@ -270,6 +172,8 @@ Bienvenue sur votre plateforme intelligente d'analyse des marchés.
       <p>Marchés : <strong>XAUUSD / XAGUSD</strong></p>
       <p>Mode : <strong>Validation manuelle</strong></p>
       <p>Fréquence : <strong>Signaux sélectifs</strong></p>
+      <p class="update-info" id="lastUpdate">Dernière actualisation : en attente</p>
+      <button class="refresh" id="refreshButton">Actualiser les cours</button>
     </div>
 
   </div>
@@ -333,11 +237,12 @@ Bienvenue sur votre plateforme intelligente d'analyse des marchés.
     <div class="card full">
       <h3>Connexion des données</h3>
       <div class="empty">
-        Twelve Data et les connexions courtiers seront configurés
-        côté serveur.
+        Connexion via le serveur sécurisé Cloudflare Worker.
+        <br>
+        Fournisseur de données : Twelve Data.
       </div>
       <p class="muted">
-        Ne jamais placer une clé API secrète dans ce fichier.
+        La clé API reste stockée côté serveur.
       </p>
     </div>
 
@@ -355,18 +260,35 @@ Plateforme en développement
 <script>
 "use strict";
 
+/* =====================================
+   CONFIGURATION API CLOUDFLARE
+===================================== */
+
+const API_URL =
+"https://trade-precision-api.jihad-barakat59930.workers.dev";
+
+/*
+Le Worker doit accepter :
+GET /?symbol=XAU/USD
+GET /?symbol=XAG/USD
+
+Réponse JSON attendue :
+{"symbol":"XAU/USD","price":"4300.50"}
+*/
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
 const buttons = document.querySelectorAll("nav button");
 const pages = document.querySelectorAll(".page");
 
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
-    buttons.forEach((item) => {
-      item.classList.remove("active");
-    });
-
+    buttons.forEach(item => item.classList.remove("active"));
     button.classList.add("active");
 
-    pages.forEach((page) => {
+    pages.forEach(page => {
       page.classList.toggle(
         "active",
         page.id === button.dataset.page
@@ -374,6 +296,10 @@ buttons.forEach((button) => {
     });
   });
 });
+
+/* =====================================
+   GESTION DU RISQUE
+===================================== */
 
 const capital = document.getElementById("capital");
 const risk = document.getElementById("risk");
@@ -406,8 +332,176 @@ function calculateRisk() {
 
 capital.addEventListener("input", calculateRisk);
 risk.addEventListener("input", calculateRisk);
-
 calculateRisk();
+
+/* =====================================
+   CONNEXION AUX COURS DE MARCHÉ
+===================================== */
+
+const connectionStatus =
+document.getElementById("connectionStatus");
+
+const lastUpdate =
+document.getElementById("lastUpdate");
+
+function displayPrice(id, value) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number) || number <= 0) {
+    throw new Error("Prix reçu invalide");
+  }
+
+  return number.toLocaleString("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4
+  });
+}
+
+function extractPrice(data) {
+  if (typeof data === "number" || typeof data === "string") {
+    return data;
+  }
+
+  if (!data || typeof data !== "object") {
+    throw new Error("Réponse API invalide");
+  }
+
+  const candidates = [
+    data.price,
+    data.close,
+    data.value,
+    data.data?.price,
+    data.quote?.price,
+    data.data?.close
+  ];
+
+  const price = candidates.find(
+    value => value !== undefined && value !== null
+  );
+
+  if (price === undefined) {
+    throw new Error(
+      data.message || data.error || "Prix absent de la réponse"
+    );
+  }
+
+  return price;
+}
+
+async function fetchMarketPrice(symbol) {
+  const url = new URL(API_URL);
+
+  url.searchParams.set("symbol", symbol);
+
+  const response = await fetch(url.toString(), {
+    method: "GET",
+    cache: "no-store",
+    headers: {
+      "Accept": "application/json"
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Erreur serveur HTTP " + response.status);
+  }
+
+  const data = await response.json();
+
+  if (data.status === "error" || data.error) {
+    throw new Error(
+      data.message || data.error || "Erreur fournisseur"
+    );
+  }
+
+  return extractPrice(data);
+}
+
+async function updateMarket(
+  symbol,
+  priceId,
+  messageId,
+  statusId
+) {
+  const priceElement = document.getElementById(priceId);
+  const messageElement = document.getElementById(messageId);
+  const statusElement = document.getElementById(statusId);
+
+  try {
+    const price = await fetchMarketPrice(symbol);
+    const formatted = displayPrice(priceId, price);
+
+    priceElement.textContent = formatted;
+    messageElement.textContent = "Cours reçu via Cloudflare";
+    statusElement.textContent = "Données connectées";
+    statusElement.className = "tag online";
+
+    return true;
+
+  } catch (error) {
+    console.error(symbol, error);
+
+    messageElement.textContent = error.message;
+    statusElement.textContent = "Erreur de connexion";
+    statusElement.className = "tag";
+
+    return false;
+  }
+}
+
+let updating = false;
+
+async function refreshMarkets() {
+  if (updating) return;
+
+  updating = true;
+  connectionStatus.textContent = "● Connexion...";
+  connectionStatus.className = "status";
+
+  const results = await Promise.all([
+    updateMarket(
+      "XAU/USD",
+      "goldPrice",
+      "goldMessage",
+      "goldStatus"
+    ),
+    updateMarket(
+      "XAG/USD",
+      "silverPrice",
+      "silverMessage",
+      "silverStatus"
+    )
+  ]);
+
+  const connected = results.filter(Boolean).length;
+
+  if (connected === 2) {
+    connectionStatus.textContent = "● Connecté";
+    connectionStatus.className = "status online";
+  } else if (connected === 1) {
+    connectionStatus.textContent = "● Connexion partielle";
+    connectionStatus.className = "status partial";
+  } else {
+    connectionStatus.textContent = "● Hors ligne";
+    connectionStatus.className = "status";
+  }
+
+  lastUpdate.textContent =
+    "Dernière actualisation : " +
+    new Date().toLocaleTimeString("fr-FR");
+
+  updating = false;
+}
+
+/* Actualisation manuelle */
+document.getElementById("refreshButton")
+.addEventListener("click", refreshMarkets);
+
+/* Première connexion */
+refreshMarkets();
+
+/* Actualisation automatique toutes les 30 secondes */
+setInterval(refreshMarkets, 30000);
+
 </script>
 
 </body>
